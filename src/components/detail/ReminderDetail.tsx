@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { PRIORITY_LABELS, type Priority } from "@/lib/constants";
 import type { Reminder } from "@/hooks/useReminders";
 
@@ -28,9 +28,17 @@ export function ReminderDetail({ reminder, onUpdate, onDelete, onClose }: Remind
     }
   }, [reminder]);
 
+  const saveField = useCallback(
+    (field: string, value: any) => {
+      if (!reminder) return;
+      onUpdate(reminder.id, { [field]: value === "" ? null : value });
+    },
+    [reminder, onUpdate]
+  );
+
   if (!reminder) return null;
 
-  const handleSave = () => {
+  const handleSaveAll = () => {
     onUpdate(reminder.id, {
       title: title.trim() || reminder.title,
       notes: notes || null,
@@ -42,28 +50,25 @@ export function ReminderDetail({ reminder, onUpdate, onDelete, onClose }: Remind
 
   return (
     <>
-      {/* 모바일/태블릿 오버레이 */}
       <div className="fixed inset-0 bg-black/30 z-40 lg:hidden" onClick={onClose} />
 
       <div className="fixed right-0 top-0 h-full w-full sm:w-[360px] lg:relative lg:w-[300px] bg-white border-l border-gray-200 z-50 flex flex-col">
-        {/* 헤더 */}
         <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100">
           <button onClick={onClose} className="text-blue-500 text-sm lg:hidden">
             뒤로
           </button>
           <h2 className="text-sm font-semibold">상세 정보</h2>
-          <button onClick={handleSave} className="text-blue-500 text-sm font-medium">
+          <button onClick={handleSaveAll} className="text-blue-500 text-sm font-medium">
             완료
           </button>
         </div>
 
-        {/* 폼 */}
         <div className="flex-1 overflow-y-auto p-4 space-y-4">
           <input
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            onBlur={handleSave}
+            onBlur={() => saveField("title", title.trim() || reminder.title)}
             className="w-full text-base font-medium bg-gray-100 rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500"
             placeholder="제목"
           />
@@ -71,7 +76,7 @@ export function ReminderDetail({ reminder, onUpdate, onDelete, onClose }: Remind
           <textarea
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
-            onBlur={handleSave}
+            onBlur={() => saveField("notes", notes)}
             rows={3}
             className="w-full text-sm bg-gray-100 rounded-lg px-3 py-2 outline-none resize-none focus:ring-2 focus:ring-blue-500"
             placeholder="메모"
@@ -84,7 +89,7 @@ export function ReminderDetail({ reminder, onUpdate, onDelete, onClose }: Remind
               value={dueDate}
               onChange={(e) => {
                 setDueDate(e.target.value);
-                setTimeout(handleSave, 0);
+                saveField("due_date", e.target.value);
               }}
               className="w-full text-sm bg-transparent outline-none"
             />
@@ -97,7 +102,7 @@ export function ReminderDetail({ reminder, onUpdate, onDelete, onClose }: Remind
               value={dueTime}
               onChange={(e) => {
                 setDueTime(e.target.value);
-                setTimeout(handleSave, 0);
+                saveField("due_time", e.target.value);
               }}
               className="w-full text-sm bg-transparent outline-none"
             />
@@ -108,8 +113,9 @@ export function ReminderDetail({ reminder, onUpdate, onDelete, onClose }: Remind
             <select
               value={priority}
               onChange={(e) => {
-                setPriority(Number(e.target.value) as Priority);
-                setTimeout(handleSave, 0);
+                const val = Number(e.target.value) as Priority;
+                setPriority(val);
+                saveField("priority", val);
               }}
               className="w-full text-sm bg-transparent outline-none"
             >
