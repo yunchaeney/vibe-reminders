@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { View, Text, TextInput, Pressable } from "react-native";
 
 interface AddReminderInputProps {
@@ -10,11 +10,16 @@ interface AddReminderInputProps {
 export function AddReminderInput({ onAdd, color = "#007AFF", startEditing = false }: AddReminderInputProps) {
   const [title, setTitle] = useState("");
   const [isEditing, setIsEditing] = useState(startEditing);
+  const submittedRef = useRef(false);
 
   const handleSubmit = () => {
+    if (submittedRef.current) return;
     if (title.trim()) {
+      submittedRef.current = true;
       onAdd(title.trim());
       setTitle("");
+      // 다음 입력을 위해 리셋
+      setTimeout(() => { submittedRef.current = false; }, 100);
     }
   };
 
