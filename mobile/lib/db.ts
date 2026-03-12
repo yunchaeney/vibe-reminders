@@ -32,15 +32,22 @@ export interface Reminder {
 }
 
 let db: SQLite.SQLiteDatabase | null = null;
+let dbPromise: Promise<SQLite.SQLiteDatabase> | null = null;
 
 export async function getDb(): Promise<SQLite.SQLiteDatabase> {
-  if (!db) {
-    db = await SQLite.openDatabaseAsync("reminder.db");
-    await db.execAsync("PRAGMA journal_mode = WAL;");
-    await db.execAsync("PRAGMA foreign_keys = ON;");
-    await initializeSchema(db);
-  }
-  return db;
+  if (db) return db;
+  if (dbPromise) return dbPromise;
+
+  dbPromise = (async () => {
+    const instance = await SQLite.openDatabaseAsync("reminder.db");
+    await instance.execAsync("PRAGMA journal_mode = WAL;");
+    await instance.execAsync("PRAGMA foreign_keys = ON;");
+    await initializeSchema(instance);
+    db = instance;
+    return instance;
+  })();
+
+  return dbPromise;
 }
 
 export async function initializeSchema(database: SQLite.SQLiteDatabase): Promise<void> {
