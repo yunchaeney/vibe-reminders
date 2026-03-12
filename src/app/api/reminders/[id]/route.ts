@@ -15,7 +15,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
     const fields: string[] = [];
     const values: any[] = [];
 
-    for (const key of ["title", "notes", "due_date", "due_time", "is_flagged", "priority", "list_id", "sort_order"] as const) {
+    for (const key of ["title", "notes", "due_date", "due_time", "priority", "list_id", "sort_order"] as const) {
       if (body[key] !== undefined) {
         fields.push(`${key} = ?`);
         values.push(body[key]);

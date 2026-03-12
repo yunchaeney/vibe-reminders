@@ -15,15 +15,15 @@ export async function GET() {
     const allCount = (
       db.prepare("SELECT COUNT(*) as c FROM reminders WHERE is_completed = 0").get() as any
     ).c;
-    const flaggedCount = (
-      db.prepare("SELECT COUNT(*) as c FROM reminders WHERE is_flagged = 1 AND is_completed = 0").get() as any
+    const completedCount = (
+      db.prepare("SELECT COUNT(*) as c FROM reminders WHERE is_completed = 1").get() as any
     ).c;
 
     return NextResponse.json({
       today: todayCount,
       scheduled: scheduledCount,
       all: allCount,
-      flagged: flaggedCount,
+      completed: completedCount,
     });
   } catch {
     return NextResponse.json({ error: "카운트 조회 실패", status: 500 }, { status: 500 });

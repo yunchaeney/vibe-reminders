@@ -161,6 +161,7 @@ export default function Home() {
           reminders={reminders}
           selectedReminderId={selectedReminderId}
           currentListId={currentListId}
+          groupByDate={activeView.type === "smart" && activeView.smart === "completed"}
           onSelectReminder={setSelectedReminderId}
           onToggleComplete={handleToggleComplete}
           onAddReminder={handleAddReminder}

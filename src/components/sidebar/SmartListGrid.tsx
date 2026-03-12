@@ -15,7 +15,7 @@ export function SmartListGrid({ counts, activeView, onSelect }: SmartListGridPro
     { key: "today", count: counts.today },
     { key: "scheduled", count: counts.scheduled },
     { key: "all", count: counts.all },
-    { key: "flagged", count: counts.flagged },
+    { key: "completed", count: counts.completed },
   ];
 
   return (

@@ -26,8 +26,8 @@ export async function GET(request: Request) {
         case "all":
           query = "SELECT * FROM reminders WHERE is_completed = 0 ORDER BY sort_order";
           break;
-        case "flagged":
-          query = "SELECT * FROM reminders WHERE is_flagged = 1 AND is_completed = 0 ORDER BY sort_order";
+        case "completed":
+          query = "SELECT * FROM reminders WHERE is_completed = 1 ORDER BY completed_at DESC";
           break;
         default:
           return NextResponse.json({ error: "잘못된 스마트 리스트 타입", status: 400 }, { status: 400 });
@@ -50,7 +50,7 @@ export async function POST(request: Request) {
   try {
     const db = getDb();
     const body = await request.json();
-    const { list_id, title, notes, due_date, due_time, is_flagged = 0, priority = 0 } = body;
+    const { list_id, title, notes, due_date, due_time, priority = 0 } = body;
 
     if (!list_id || !title || typeof title !== "string" || title.trim() === "") {
       return NextResponse.json({ error: "list_id와 title은 필수입니다", status: 400 }, { status: 400 });
@@ -68,9 +68,9 @@ export async function POST(request: Request) {
 
     const id = uuidv4();
     db.prepare(
-      `INSERT INTO reminders (id, list_id, title, notes, due_date, due_time, is_flagged, priority, sort_order)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
-    ).run(id, list_id, title.trim(), notes || null, due_date || null, due_time || null, is_flagged, priority, sortOrder);
+      `INSERT INTO reminders (id, list_id, title, notes, due_date, due_time, priority, sort_order)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
+    ).run(id, list_id, title.trim(), notes || null, due_date || null, due_time || null, priority, sortOrder);
 
     const reminder = db.prepare("SELECT * FROM reminders WHERE id = ?").get(id);
     return NextResponse.json(reminder, { status: 201 });

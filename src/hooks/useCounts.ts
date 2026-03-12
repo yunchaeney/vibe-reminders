@@ -6,11 +6,11 @@ export interface SmartListCounts {
   today: number;
   scheduled: number;
   all: number;
-  flagged: number;
+  completed: number;
 }
 
 export function useCounts() {
-  const [counts, setCounts] = useState<SmartListCounts>({ today: 0, scheduled: 0, all: 0, flagged: 0 });
+  const [counts, setCounts] = useState<SmartListCounts>({ today: 0, scheduled: 0, all: 0, completed: 0 });
   const [loading, setLoading] = useState(true);
 
   const fetchCounts = useCallback(async () => {

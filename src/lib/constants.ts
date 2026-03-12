@@ -23,7 +23,7 @@ export const SMART_LISTS = {
   today: { name: "오늘", color: "#007AFF", icon: "📅" },
   scheduled: { name: "예정", color: "#FF3B30", icon: "🗓️" },
   all: { name: "전체", color: "#1C1C1E", icon: "📥" },
-  flagged: { name: "깃발", color: "#FF9500", icon: "🚩" },
+  completed: { name: "완료됨", color: "#8E8E93", icon: "✅" },
 } as const;
 
 export type SmartListType = keyof typeof SMART_LISTS;

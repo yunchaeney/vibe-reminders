@@ -11,6 +11,7 @@ interface MainContentProps {
   reminders: Reminder[];
   selectedReminderId: string | null;
   currentListId: string | null;
+  groupByDate?: boolean;
   onSelectReminder: (id: string) => void;
   onToggleComplete: (id: string, currentState: number) => void;
   onAddReminder: (title: string) => void;
@@ -22,6 +23,7 @@ export function MainContent({
   reminders,
   selectedReminderId,
   currentListId,
+  groupByDate,
   onSelectReminder,
   onToggleComplete,
   onAddReminder,
@@ -33,6 +35,7 @@ export function MainContent({
         reminders={reminders}
         listColor={color}
         selectedId={selectedReminderId}
+        groupByDate={groupByDate}
         onSelect={onSelectReminder}
         onToggleComplete={onToggleComplete}
       />

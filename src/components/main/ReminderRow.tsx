@@ -44,9 +44,6 @@ export function ReminderRow({ reminder, listColor, isSelected, onSelect, onToggl
           )}
         </div>
       </div>
-      {!!reminder.is_flagged && (
-        <span className="text-orange-500 text-sm">🚩</span>
-      )}
     </div>
   );
 }

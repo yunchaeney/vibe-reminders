@@ -17,7 +17,6 @@ export function ReminderDetail({ reminder, onUpdate, onDelete, onClose }: Remind
   const [dueDate, setDueDate] = useState("");
   const [dueTime, setDueTime] = useState("");
   const [priority, setPriority] = useState<Priority>(0);
-  const [isFlagged, setIsFlagged] = useState(false);
 
   useEffect(() => {
     if (reminder) {
@@ -26,7 +25,6 @@ export function ReminderDetail({ reminder, onUpdate, onDelete, onClose }: Remind
       setDueDate(reminder.due_date || "");
       setDueTime(reminder.due_time || "");
       setPriority(reminder.priority as Priority);
-      setIsFlagged(!!reminder.is_flagged);
     }
   }, [reminder]);
 
@@ -39,7 +37,6 @@ export function ReminderDetail({ reminder, onUpdate, onDelete, onClose }: Remind
       due_date: dueDate || null,
       due_time: dueTime || null,
       priority,
-      is_flagged: isFlagged ? 1 : 0,
     });
   };
 
@@ -122,19 +119,6 @@ export function ReminderDetail({ reminder, onUpdate, onDelete, onClose }: Remind
             </select>
           </div>
 
-          <div className="flex items-center justify-between bg-gray-100 rounded-lg px-3 py-2">
-            <span className="text-sm">깃발</span>
-            <button
-              onClick={() => {
-                const next = !isFlagged;
-                setIsFlagged(next);
-                onUpdate(reminder.id, { is_flagged: next ? 1 : 0 });
-              }}
-              className={`text-lg ${isFlagged ? "text-orange-500" : "text-gray-300"}`}
-            >
-              🚩
-            </button>
-          </div>
         </div>
 
         <div className="p-4 border-t border-gray-100">
