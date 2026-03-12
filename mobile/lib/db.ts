@@ -1,5 +1,9 @@
 import * as SQLite from "expo-sqlite";
-import { v4 as uuidv4 } from "uuid";
+import * as Crypto from "expo-crypto";
+
+function uuidv4(): string {
+  return Crypto.randomUUID();
+}
 
 export interface List {
   id: string;
