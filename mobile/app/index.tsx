@@ -7,7 +7,7 @@ import { ListItem } from "@/components/ListItem";
 import { ListEditModal } from "@/components/ListEditModal";
 import { useLists } from "@/hooks/useLists";
 import { useCounts } from "@/hooks/useCounts";
-import type { List } from "@/lib/db";
+import { DEFAULT_LIST_ID, type List } from "@/lib/db";
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -109,7 +109,7 @@ export default function HomeScreen() {
         visible={modalVisible}
         list={editingList}
         onSave={handleSaveList}
-        onDelete={editingList ? handleDeleteList : undefined}
+        onDelete={editingList && editingList.id !== DEFAULT_LIST_ID ? handleDeleteList : undefined}
         onClose={() => {
           setModalVisible(false);
           setEditingList(null);

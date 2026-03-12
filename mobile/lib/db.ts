@@ -5,6 +5,8 @@ function uuidv4(): string {
   return Crypto.randomUUID();
 }
 
+export const DEFAULT_LIST_ID = "00000000-0000-0000-0000-000000000001";
+
 export interface List {
   id: string;
   name: string;
@@ -83,13 +85,14 @@ export async function initializeSchema(database: SQLite.SQLiteDatabase): Promise
     CREATE INDEX IF NOT EXISTS idx_reminders_is_completed ON reminders(is_completed);
   `);
 
-  const result = await database.getFirstAsync<{ count: number }>(
-    "SELECT COUNT(*) as count FROM lists"
+  const existing = await database.getFirstAsync<{ id: string }>(
+    "SELECT id FROM lists WHERE id = ?",
+    [DEFAULT_LIST_ID]
   );
-  if (result && result.count === 0) {
+  if (!existing) {
     await database.runAsync(
       "INSERT INTO lists (id, name, color, icon, sort_order) VALUES (?, ?, ?, ?, ?)",
-      [uuidv4(), "리마인더", "#007AFF", "📋", 0]
+      [DEFAULT_LIST_ID, "리마인더", "#007AFF", "📋", 0]
     );
   }
 }
@@ -137,6 +140,7 @@ export async function updateList(id: string, data: Partial<Pick<List, "name" | "
 }
 
 export async function deleteList(id: string): Promise<void> {
+  if (id === DEFAULT_LIST_ID) return; // 기본 리스트 삭제 불가
   const database = await getDb();
   await database.runAsync("DELETE FROM lists WHERE id = ?", [id]);
 }
