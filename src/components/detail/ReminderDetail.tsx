@@ -46,6 +46,7 @@ export function ReminderDetail({ reminder, onUpdate, onDelete, onClose }: Remind
       due_time: dueTime || null,
       priority,
     });
+    onClose();
   };
 
   return (
