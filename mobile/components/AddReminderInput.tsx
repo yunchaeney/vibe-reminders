@@ -4,11 +4,12 @@ import { View, Text, TextInput, Pressable } from "react-native";
 interface AddReminderInputProps {
   onAdd: (title: string) => void;
   color?: string;
+  startEditing?: boolean;
 }
 
-export function AddReminderInput({ onAdd, color = "#007AFF" }: AddReminderInputProps) {
+export function AddReminderInput({ onAdd, color = "#007AFF", startEditing = false }: AddReminderInputProps) {
   const [title, setTitle] = useState("");
-  const [isEditing, setIsEditing] = useState(false);
+  const [isEditing, setIsEditing] = useState(startEditing);
 
   const handleSubmit = () => {
     if (title.trim()) {

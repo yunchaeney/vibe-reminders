@@ -87,9 +87,8 @@ export default function HomeScreen() {
       <View className="flex-row justify-between items-center px-4 py-3 bg-gray-100">
         <Pressable
           onPress={() => {
-            // 첫 번째 리스트로 이동하여 리마인더 추가
             if (lists.length > 0) {
-              router.push(`/list/${lists[0].id}` as any);
+              router.push(`/list/${lists[0].id}?addNew=1` as any);
             }
           }}
           className="flex-row items-center"

@@ -11,7 +11,7 @@ import { SMART_LISTS, type SmartListType } from "@/lib/constants";
 import { getAllLists, type List, type Reminder } from "@/lib/db";
 
 export default function ListScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, addNew } = useLocalSearchParams<{ id: string; addNew?: string }>();
   const router = useRouter();
 
   const isSmartList = id in SMART_LISTS;
@@ -24,6 +24,7 @@ export default function ListScreen() {
   });
 
   const [deleteTarget, setDeleteTarget] = useState<Reminder | null>(null);
+  const [autoFocusAdd, setAutoFocusAdd] = useState(!!addNew);
 
   // 리스트 정보 로드
   useFocusEffect(
@@ -150,7 +151,7 @@ export default function ListScreen() {
             ListFooterComponent={
               !isSmartList ? (
                 <View className="border-t border-gray-100">
-                  <AddReminderInput onAdd={addReminder} color={headerColor} />
+                  <AddReminderInput onAdd={addReminder} color={headerColor} startEditing={autoFocusAdd} />
                 </View>
               ) : null
             }
